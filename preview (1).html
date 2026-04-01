@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Meine Produktempfehlungen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+        }
+
+        header {
+            background: #232f3e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        h2 {
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .category {
+            margin-bottom: 30px;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product a {
+            text-decoration: none;
+            color: white;
+            background: #ff9900;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .product a:hover {
+            background: #e68a00;
+        }
+
+        .filter {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🔥 Meine Amazon Empfehlungen</h1>
+    <p>Die besten Produkte übersichtlich sortiert</p>
+</header>
+
+<div class="container">
+
+    <!-- Suchfeld -->
+    <div class="filter">
+        <input type="text" id="search" placeholder="🔍 Produkte suchen...">
+    </div>
+
+    <!-- Kategorie 1 -->
+    <div class="category">
+        <h2>📱 Technik</h2>
+
+        <div class="product">
+            <span>Bluetooth Kopfhörer</span>
+            <a href="https://www.amazon.de/" target="_blank">Ansehen</a>
+        </div>
+
+        <div class="product">
+            <span>Smartwatch</span>
+            <a href="https://www.amazon.de/" target="_blank">Ansehen</a>
+        </div>
+
+    </div>
+
+    <!-- Kategorie 2 -->
+    <div class="category">
+        <h2>🏠 Haushalt</h2>
+
+        <div class="product">
+            <span>Staubsauger</span>
+            <a href="https://www.amazon.de/" target="_blank">Ansehen</a>
+        </div>
+
+        <div class="product">
+            <span>Kaffeemaschine</span>
+            <a href="https://www.amazon.de/" target="_blank">Ansehen</a>
+        </div>
+
+    </div>
+
+    <!-- Kategorie 3 -->
+    <div class="category">
+        <h2>🎮 Gaming</h2>
+
+        <div class="product">
+            <span>Gaming Maus</span>
+            <a href="https://www.amazon.de/" target="_blank">Ansehen</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById('search');
+    const products = document.querySelectorAll('.product');
+
+    searchInput.addEventListener('keyup', function () {
+        const value = this.value.toLowerCase();
+
+        products.forEach(product => {
+            const text = product.innerText.toLowerCase();
+            product.style.display = text.includes(value) ? "flex" : "none";
+        });
+    });
+</script>
+
+</body>
+</html>
